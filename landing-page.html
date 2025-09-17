@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - Tyler Forge</title>
+
+    <!-- Forge CSS -->
+    <link rel="stylesheet" href="https://cdn.forge.tylertech.com/v1/libs/@tylertech/forge@3.10.5/forge-core.css" />
+    <link rel="stylesheet"
+        href="https://cdn.forge.tylertech.com/v1/libs/@tylertech/forge@3.10.5/theme/forge-theme.css" />
+    <link rel="stylesheet"
+        href="https://cdn.forge.tylertech.com/v1/libs/@tylertech/forge@3.10.5/typography/forge-typography.css" />
+    <link rel="stylesheet" href="https://cdn.forge.tylertech.com/v1/libs/@tylertech/forge@3.10.5/forge.css" />
+    <script type="module" src="https://cdn.forge.tylertech.com/v1/libs/@tylertech/forge@3.10.5/index.js"></script>
+    <link rel="stylesheet" href="https://cdn.forge.tylertech.com/v1/css/tyler-font.css" />
+    
+    <style>
+
+        
+        .forge-card-header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .forge-card-header-container h3 {
+            margin: 0;
+        }
+        #dataTable {
+            width: 100%;
+        }
+        .flags-cell {
+            display: flex;
+            gap: 4px;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 4px;
+        }
+        .flags-cell forge-icon-button {
+            --forge-icon-button-density-small-size: 24px;
+            --forge-icon-button-density-small-padding: 2px;
+        }
+        .flags-cell forge-icon-button[theme="error"] {
+            --forge-icon-button-tonal-background-color: #ffebee;
+            --forge-icon-button-tonal-icon-color: #d32f2f;
+        }
+        .flags-cell forge-icon-button[theme="primary"] {
+            --forge-icon-button-tonal-background-color: #e3f2fd;
+            --forge-icon-button-tonal-icon-color: #1976d2;
+        }
+        .flags-cell forge-icon-button[theme="success"] {
+            --forge-icon-button-tonal-background-color: #e8f5e8;
+            --forge-icon-button-tonal-icon-color: #388e3c;
+        }
+        .flags-cell forge-icon-button[theme="warning"] {
+            --forge-icon-button-tonal-background-color: #fff3e0;
+            --forge-icon-button-tonal-icon-color: #f57c00;
+        }
+        .flags-cell forge-icon-button[theme="secondary"] {
+            --forge-icon-button-tonal-background-color: #f5f5f5;
+            --forge-icon-button-tonal-icon-color: #616161;
+        }
+        .flags-cell forge-icon-button[theme="info-secondary"] {
+            --forge-icon-button-tonal-background-color: #e8f4fd;
+            --forge-icon-button-tonal-icon-color: #1976d2;
+        }
+        
+        /* Add visual feedback for sorting */
+        .forge-table-head__cell-container[aria-sort="ascending"] {
+            background-color: #e3f2fd;
+        }
+        
+        .forge-table-head__cell-container[aria-sort="descending"] {
+            background-color: #e8f5e8;
+        }
+        
+        .forge-table-head__cell-container[aria-sort="none"] {
+            background-color: transparent;
+        }
+    </style>
+<body>
+     <forge-scaffold class="scaffold-example">
+         <div slot="header">
+             <forge-app-bar title-text="Tyler Forge™" theme-mode="scoped">
+                 <forge-app-bar-menu-button slot="start"></forge-app-bar-menu-button>
+                 <forge-icon slot="logo" name="forge_logo" external></forge-icon>
+                 <forge-app-bar-search slot="center">
+                     <input type="text" placeholder="Search" />
+                 </forge-app-bar-search>
+                 <forge-app-bar-help-button slot="end"></forge-app-bar-help-button>
+                 <forge-app-bar-notification-button slot="end"></forge-app-bar-notification-button>
+                 <forge-app-bar-profile-button
+                     slot="end"
+                     avatar-text="JD"
+                     full-name="John Doe"
+                     email="john.doe@tylertech.com"
+                 ></forge-app-bar-profile-button>
+             </forge-app-bar>
+         </div>
+         <div slot="body-header">
+             <forge-toolbar>
+                 <div slot="start">
+                     <h2 class="forge-typography--heading4" style="margin: 0;">Dashboard</h2>
+                 </div>
+                 
+             </forge-toolbar>
+         </div>
+         <div slot="body-left">
+             <forge-mini-drawer>
+                 <aside>
+                     <forge-list navlist>
+                         <forge-list-item selected id="tooltip-host-1">
+                             <forge-tooltip anchor="tooltip-host-1">Home</forge-tooltip>
+                             <forge-icon slot="start" name="home" external></forge-icon>
+                             <a href="javascript: void(0)">Home</a>
+                         </forge-list-item>
+                         <forge-list-item id="tooltip-host-2">
+                             <forge-tooltip anchor="tooltip-host-2">Search</forge-tooltip>
+                             <forge-icon slot="start" name="search" external></forge-icon>
+                             <a href="javascript: void(0)">Search</a>
+                         </forge-list-item>
+                         <forge-list-item id="tooltip-host-3">
+                             <forge-tooltip anchor="tooltip-host-3">Settings</forge-tooltip>
+                             <forge-icon slot="start" name="settings" external></forge-icon>
+                             <a href="javascript: void(0)">Settings</a>
+                         </forge-list-item>
+                         <forge-list-item id="tooltip-host-4">
+                             <forge-tooltip anchor="tooltip-host-4">General</forge-tooltip>
+                             <forge-icon slot="start" name="tune" external></forge-icon>
+                             <a href="javascript: void(0)">General</a>
+                         </forge-list-item>
+                          <forge-list-item id="tooltip-host-5">
+                              <forge-tooltip anchor="tooltip-host-5">Privacy</forge-tooltip>
+                              <forge-icon slot="start" name="privacy_tip" external></forge-icon>
+                              <a href="javascript: void(0)">Privacy</a>
+                          </forge-list-item>
+                         <forge-list-item id="tooltip-host-6">
+                             <forge-tooltip anchor="tooltip-host-6">Help</forge-tooltip>
+                             <forge-icon slot="start" name="help" external></forge-icon>
+                             <a href="javascript: void(0)">Help</a>
+                         </forge-list-item>
+                         <forge-list-item id="tooltip-host-7">
+                             <forge-tooltip anchor="tooltip-host-7">About</forge-tooltip>
+                             <forge-icon slot="start" name="info" external></forge-icon>
+                             <a href="javascript: void(0)">About</a>
+                         </forge-list-item>
+                     </forge-list>
+                 </aside>
+             </forge-mini-drawer>
+         </div>
+         <div slot="body" style="padding: 26px;">
+            <forge-card raised>
+                <div class="forge-card-header-container">
+                    <h3 class="forge-typography--heading4">Data Table</h3>
+                </div>
+                <div>
+                    <forge-table id="dataTable"></forge-table>
+                </div>
+            </forge-card>
+        </div>
+       </forge-scaffold>
+    
+
+    
+    <!-- Forge JavaScript -->
+    <script type="module" src="https://cdn.forge.tylertech.com/v1/libs/@tylertech/forge@3.10.5/index.js"></script>
+    
+    <script>
+        // Wait for the page to load and Forge components to be ready
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, checking for Forge components...');
+            
+            // Wait a bit for Forge components to be ready
+            setTimeout(() => {
+                console.log('Starting table configuration...');
+            // Generate dummy data with 10 rows and 8 columns
+            const dummyData = [
+                { hNumber: 'H-2024-001', caseNumber: 'CR-2024-001234', flags: [
+                    { type: 'arrest', icon: 'handcuffs', tooltip: 'Arrest Warrant', active: true, theme: 'info-secondary' },
+                    { type: 'protection', icon: 'shield_account', tooltip: 'Protection Order', active: true, theme: 'primary' },
+                    { type: 'bail', icon: 'monetization_on', tooltip: 'Bail Set', active: true, theme: 'success' },
+                    { type: 'flag', icon: 'flag', tooltip: 'Special Flag', active: true, theme: 'warning' }
+                ], flagsCount: 4, hearingType: 'Arraignment', defendant: 'John Smith', defenseAttorney: 'Sarah Johnson, Esq.', charges: 'Theft, Burglary', tag: 'Felony' },
+                { hNumber: 'H-2024-002', caseNumber: 'CR-2024-001235', flags: [
+                    { type: 'flag', icon: 'flag', tooltip: 'Special Flag', active: true, theme: 'warning' }
+                ], flagsCount: 1, hearingType: 'Bail Hearing', defendant: 'Mike Davis', defenseAttorney: 'Robert Wilson, Esq.', charges: 'Assault', tag: 'Misdemeanor' },
+                { hNumber: 'H-2024-003', caseNumber: 'CR-2024-001236', flags: [
+                    { type: 'protection', icon: 'shield_account', tooltip: 'Protection Order', active: true, theme: 'primary' },
+                    { type: 'flag', icon: 'flag', tooltip: 'Special Flag', active: true, theme: 'warning' }
+                ], flagsCount: 2, hearingType: 'Motion Hearing', defendant: 'Emily Brown', defenseAttorney: 'Lisa Anderson, Esq.', charges: 'DUI, Reckless Driving', tag: 'Traffic' },
+                { hNumber: 'H-2024-004', caseNumber: 'CR-2024-001237', flags: [
+                ], flagsCount: 0, hearingType: 'Trial', defendant: 'David Garcia', defenseAttorney: 'Chris Taylor, Esq.', charges: 'Drug Possession', tag: 'Felony' },
+                { hNumber: 'H-2024-005', caseNumber: 'CR-2024-001238', flags: [
+                ], flagsCount: 0, hearingType: 'Competency Hearing', defendant: 'Amanda Martinez', defenseAttorney: 'Jennifer Lee, Esq.', charges: 'Vandalism', tag: 'Misdemeanor' },
+                { hNumber: 'H-2024-006', caseNumber: 'CR-2024-001239', flags: [
+                ], flagsCount: 0, hearingType: 'Status Conference', defendant: 'Robert Johnson', defenseAttorney: 'Michael Davis, Esq.', charges: 'Trespassing', tag: 'Juvenile' },
+                { hNumber: 'H-2024-007', caseNumber: 'CR-2024-001240', flags: [
+                    { type: 'arrest', icon: 'handcuffs', tooltip: 'Arrest Warrant', active: true, theme: 'info-secondary' }
+                ], flagsCount: 1, hearingType: 'Protection Order', defendant: 'Lisa Wilson', defenseAttorney: 'Emily Brown, Esq.', charges: 'Domestic Assault', tag: 'Felony' },
+                { hNumber: 'H-2024-008', caseNumber: 'CR-2024-001241', flags: [
+                    { type: 'arrest', icon: 'handcuffs', tooltip: 'Arrest Warrant', active: true, theme: 'info-secondary' },
+                    { type: 'bail', icon: 'monetization_on', tooltip: 'Bail Set', active: true, theme: 'success' },
+                    { type: 'flag', icon: 'flag', tooltip: 'Special Flag', active: true, theme: 'warning' }
+                ], flagsCount: 3, hearingType: 'Bond Hearing', defendant: 'Carlos Rodriguez', defenseAttorney: 'David Garcia, Esq.', charges: 'Identity Theft', tag: 'Federal' },
+                { hNumber: 'H-2024-009', caseNumber: 'CR-2024-001242', flags: [
+                    { type: 'protection', icon: 'shield_account', tooltip: 'Protection Order', active: true, theme: 'primary' }
+                ], flagsCount: 1, hearingType: 'Plea Hearing', defendant: 'Sarah Thompson', defenseAttorney: 'Amanda Martinez, Esq.', charges: 'Fraud, Embezzlement', tag: 'Felony' },
+                { hNumber: 'H-2024-010', caseNumber: 'CR-2024-001243', flags: [
+                    { type: 'arrest', icon: 'handcuffs', tooltip: 'Arrest Warrant', active: true, theme: 'info-secondary' },
+                    { type: 'protection', icon: 'shield_account', tooltip: 'Protection Order', active: true, theme: 'primary' },
+                    { type: 'bail', icon: 'monetization_on', tooltip: 'Bail Set', active: true, theme: 'success' },
+                    { type: 'flag', icon: 'flag', tooltip: 'Special Flag', active: true, theme: 'warning' }
+                ], flagsCount: 4, hearingType: 'Sentencing', defendant: 'James Wilson', defenseAttorney: 'Robert Johnson, Esq.', charges: 'Burglary, Theft', tag: 'Felony' }
+            ];
+
+            // Define column configurations
+            const columnConfigurations = [
+                { header: 'H Number', property: 'hNumber', sortable: true },
+                { header: 'Case Number', property: 'caseNumber', sortable: true },
+                { 
+                    header: 'Flags', 
+                    property: 'flagsCount', 
+                    sortable: true,
+                    initialSort: true,
+                    transform: (value, rowData) => {
+                        // Return a placeholder that we'll replace with icon buttons
+                        return 'FLAGS_PLACEHOLDER';
+                    }
+                },
+                { header: 'Hearing Type', property: 'hearingType', sortable: true },
+                { header: 'Defendant', property: 'defendant', sortable: true },
+                { header: 'Defense Attorney', property: 'defenseAttorney', sortable: true },
+                { header: 'Charges', property: 'charges', sortable: true },
+                { 
+                    header: 'Tag', 
+                    property: 'tag', 
+                    sortable: true,
+                    transform: (value) => {
+                        // Return a placeholder that we'll replace with chip components
+                        return 'TAG_PLACEHOLDER';
+                    }
+                }
+            ];
+
+            // Configure the table
+            const table = document.getElementById('dataTable');
+            if (table) {
+                console.log('Table found, configuring...');
+                console.log('Table element:', table);
+                console.log('Table tag name:', table.tagName);
+                console.log('Table constructor:', table.constructor.name);
+                
+                // Wait for the table to be ready
+                const configureTable = () => {
+                    try {
+                        table.columnConfigurations = columnConfigurations;
+                        table.data = dummyData;
+                        table.select = true;
+                        table.filter = true;
+                        
+                        console.log('Table configured with data:', dummyData.length, 'rows');
+                        console.log('Column configurations:', columnConfigurations);
+                        console.log('Table properties after config:', {
+                            columnConfigurations: table.columnConfigurations,
+                            data: table.data,
+                            select: table.select,
+                            filter: table.filter
+                        });
+                        
+                        // Add event listener for sort events
+                        table.addEventListener('forge-table-sort', (event) => {
+                            console.log('Table sort event:', event.detail);
+                            console.log('Current table data after sort:', table.data);
+                            
+                            // Log the order of flagsCount values to see if sorting worked
+                            const flagsCounts = table.data.map(row => row.flagsCount);
+                            console.log('Flags count order after sort:', flagsCounts);
+                            
+                            // If the table isn't sorting automatically, let's do it manually
+                            if (event.detail.columnIndex === 2) { // Flags column
+                                console.log('Manually sorting flags column...');
+                                const sortedData = [...table.data].sort((a, b) => {
+                                    if (event.detail.direction === 'ASC') {
+                                        return a.flagsCount - b.flagsCount;
+                                    } else if (event.detail.direction === 'DESC') {
+                                        return b.flagsCount - a.flagsCount;
+                                    }
+                                    return 0;
+                                });
+                                
+                                console.log('Original order:', table.data.map(row => row.flagsCount));
+                                console.log('Sorted order:', sortedData.map(row => row.flagsCount));
+                                
+                                // Update the table data
+                                table.data = sortedData;
+                                
+                                // Force a re-render
+                                table.render();
+                                
+                                // Re-render the flag placeholders after sorting
+                                setTimeout(() => {
+                                    replaceFlagPlaceholders();
+                                    replaceTagPlaceholders();
+                                }, 100);
+                            }
+                        });
+                        
+                        // Add event listener for any click events on the table
+                        table.addEventListener('click', (event) => {
+                            console.log('Table click event:', event.target);
+                        });
+                        
+                        // Listen for table body rendered event
+                        table.addEventListener('forge-table-body-rendered', () => {
+                            console.log('Table body rendered');
+                            replaceFlagPlaceholders();
+                            replaceTagPlaceholders();
+                        });
+                        
+                        // Also try after a short delay as backup
+                        setTimeout(() => {
+                            replaceFlagPlaceholders();
+                            replaceTagPlaceholders();
+                        }, 200);
+                    } catch (error) {
+                        console.error('Error configuring table:', error);
+                    }
+                };
+                
+                // Try to configure immediately
+                configureTable();
+                
+                // Also try after a delay in case the table isn't ready
+                setTimeout(configureTable, 100);
+            } else {
+                console.error('Table element not found!');
+            }
+            
+            function replaceFlagPlaceholders() {
+                const tableElement = document.getElementById('dataTable');
+                if (!tableElement) return;
+                
+                // Get the current table data (which may be sorted)
+                const currentTableData = tableElement.data || dummyData;
+                
+                // Find all table rows
+                const rows = tableElement.querySelectorAll('tbody tr');
+                rows.forEach((row, rowIndex) => {
+                    if (rowIndex < currentTableData.length) {
+                        const cells = row.querySelectorAll('td');
+                        
+                        // Clean up any incorrectly placed icon buttons in Case Number column (index 2)
+                        const caseNumberCell = cells[2];
+                        if (caseNumberCell && caseNumberCell.querySelector('forge-icon-button')) {
+                            // Restore the case number
+                            caseNumberCell.innerHTML = currentTableData[rowIndex].caseNumber;
+                        }
+                        
+                        // The flags column should be the 4th column (index 3) because:
+                        // Index 0: Select checkbox
+                        // Index 1: H Number
+                        // Index 2: Case Number  
+                        // Index 3: Flags
+                        const flagCell = cells[3];
+                        
+                        if (flagCell && flagCell.textContent.includes('FLAGS_PLACEHOLDER') && currentTableData[rowIndex] && Array.isArray(currentTableData[rowIndex].flags)) {
+                            // Clear the cell content
+                            flagCell.innerHTML = '';
+                            
+                            // Create a container for the icon buttons
+                            const buttonContainer = document.createElement('div');
+                            buttonContainer.className = 'flags-cell';
+                            
+                            // Create icon buttons for each flag
+                            currentTableData[rowIndex].flags.forEach((flag, flagIndex) => {
+                                const iconButton = document.createElement('forge-icon-button');
+                                iconButton.setAttribute('aria-label', flag.tooltip);
+                                iconButton.setAttribute('density', 'medium');
+                                iconButton.setAttribute('variant', 'icon');
+                                iconButton.setAttribute('theme', flag.theme || 'default');
+                                
+                                // Create unique ID for each button
+                                const buttonId = `flag-button-${rowIndex}-${flagIndex}`;
+                                iconButton.setAttribute('id', buttonId);
+                                
+                                // Debug: log the theme being applied
+                                console.log('Creating icon button with theme:', flag.theme, 'for icon:', flag.icon);
+                                
+                                const icon = document.createElement('forge-icon');
+                                icon.setAttribute('name', flag.icon);
+                                icon.setAttribute('external', 'true');
+                                
+                                iconButton.appendChild(icon);
+                                buttonContainer.appendChild(iconButton);
+                                
+                                // Create popover for this button
+                                createFlagPopover(iconButton, flag, rowIndex, flagIndex);
+                            });
+                            
+                            flagCell.appendChild(buttonContainer);
+                        }
+                    }
+                });
+            }
+            
+            function replaceTagPlaceholders() {
+                const tableElement = document.getElementById('dataTable');
+                if (!tableElement) {
+                    console.log('Table element not found in replaceTagPlaceholders');
+                    return;
+                }
+                
+                // Get the current table data (which may be sorted)
+                const currentTableData = tableElement.data || dummyData;
+                console.log('replaceTagPlaceholders called with data:', currentTableData.length, 'rows');
+                
+                // Find all table rows
+                const rows = tableElement.querySelectorAll('tbody tr');
+                console.log('Found', rows.length, 'table rows');
+                rows.forEach((row, rowIndex) => {
+                    if (rowIndex < currentTableData.length) {
+                        const cells = row.querySelectorAll('td');
+                        
+                        // The tag column should be the last column (index 8) because:
+                        // Index 0: Select checkbox
+                        // Index 1: H Number
+                        // Index 2: Case Number  
+                        // Index 3: Flags
+                        // Index 4: Hearing Type
+                        // Index 5: Defendant
+                        // Index 6: Defense Attorney
+                        // Index 7: Charges
+                        // Index 8: Tag
+                        const tagCell = cells[8];
+                        console.log(`Row ${rowIndex}: tagCell text:`, tagCell ? tagCell.textContent : 'no cell');
+                        console.log(`Row ${rowIndex}: has placeholder:`, tagCell ? tagCell.textContent.includes('TAG_PLACEHOLDER') : false);
+                        console.log(`Row ${rowIndex}: has tag data:`, currentTableData[rowIndex] ? currentTableData[rowIndex].tag : 'no data');
+                        
+                        if (tagCell && tagCell.textContent.includes('TAG_PLACEHOLDER') && currentTableData[rowIndex] && currentTableData[rowIndex].tag) {
+                            console.log(`Replacing tag placeholder for row ${rowIndex}`);
+                            // Clear the cell content
+                            tagCell.innerHTML = '';
+                            
+                            // Create a container for the chip field
+                            const chipFieldContainer = document.createElement('div');
+                            chipFieldContainer.style.width = '100%';
+                            chipFieldContainer.style.minWidth = '120px';
+                            
+                            // Create forge-chip-field element
+                            const chipField = document.createElement('forge-chip-field');
+                            chipField.setAttribute('variant', 'outlined');
+                            chipField.setAttribute('density', 'dense');
+                            
+                            // Create input element
+                            const input = document.createElement('input');
+                            input.setAttribute('type', 'text');
+                            input.setAttribute('id', `tag-input-${rowIndex}`);
+                            input.setAttribute('value', currentTableData[rowIndex].tag);
+                            input.style.display = 'none'; // Hide the input since it's disabled
+                            
+                            // Create label
+                            const label = document.createElement('label');
+                            label.setAttribute('slot', 'label');
+                            label.setAttribute('for', `tag-input-${rowIndex}`);
+                            label.textContent = 'Tag';
+                            
+                            // Add input and label to the chip field
+                            chipField.appendChild(input);
+                            chipField.appendChild(label);
+                            
+                            chipFieldContainer.appendChild(chipField);
+                            tagCell.appendChild(chipFieldContainer);
+                        }
+                    }
+                });
+            }
+            
+            function createFlagPopover(iconButton, flag, rowIndex, flagIndex) {
+                // Get the current table data (which may be sorted)
+                const tableElement = document.getElementById('dataTable');
+                const currentTableData = tableElement ? tableElement.data || dummyData : dummyData;
+                
+                // Add click event listener to the icon button
+                iconButton.addEventListener('click', (event) => {
+                    console.log('Icon button clicked:', flag.tooltip);
+                    event.preventDefault();
+                    event.stopPropagation();
+                    
+                    // Remove any existing popover for this button
+                    const existingPopover = document.getElementById(`popover-${iconButton.id}`);
+                    if (existingPopover) {
+                        existingPopover.remove();
+                    }
+                    
+                    // Create popover element
+                    const popover = document.createElement('forge-popover');
+                    popover.setAttribute('id', `popover-${iconButton.id}`);
+                    popover.setAttribute('anchor', iconButton.id);
+                    popover.setAttribute('placement', 'bottom');
+                    popover.setAttribute('arrow', 'true');
+                    popover.setAttribute('trigger-type', 'click');
+                    popover.setAttribute('open', 'true');
+                    
+                    // Create popover content based on flag type
+                    const content = document.createElement('div');
+                    content.style.padding = '0';
+                    content.style.minWidth = '300px';
+                    content.style.borderRadius = '8px';
+                    content.style.backgroundColor = 'white';
+                    content.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                    content.style.overflow = 'hidden';
+                    
+                    // Create header section
+                    const header = document.createElement('div');
+                    header.style.padding = '16px 20px';
+                    header.style.borderBottom = '1px solid #e0e0e0';
+                    header.style.display = 'flex';
+                    header.style.justifyContent = 'space-between';
+                    header.style.alignItems = 'center';
+                    
+                    const headerTitle = document.createElement('h3');
+                    headerTitle.style.margin = '0';
+                    headerTitle.style.fontSize = '13px';
+                    headerTitle.style.fontWeight = '500';
+                    headerTitle.style.textTransform = 'uppercase';
+                    headerTitle.style.letterSpacing = '1.5px';
+                    
+                    // Set title based on flag type
+                    switch(flag.type) {
+                        case 'arrest':
+                            headerTitle.textContent = 'ACTIVE WARRANTS';
+                            break;
+                        case 'protection':
+                            headerTitle.textContent = 'PROTECTION ORDERS';
+                            break;
+                        case 'bail':
+                            headerTitle.textContent = 'BOND INFORMATION';
+                            break;
+                        case 'flag':
+                            headerTitle.textContent = 'SPECIAL FLAGS';
+                            break;
+                        default:
+                            headerTitle.textContent = flag.tooltip.toUpperCase();
+                    }
+                    
+                    // Add icon to header
+                    const headerIcon = document.createElement('forge-icon');
+                    headerIcon.setAttribute('name', flag.icon);
+                    headerIcon.setAttribute('external', 'true');
+                    headerIcon.style.fontSize = '20px';
+                    headerIcon.style.color = '#666';
+                    
+                    header.appendChild(headerTitle);
+                    header.appendChild(headerIcon);
+                    
+                    // Create content section
+                    const body = document.createElement('div');
+                    body.style.padding = '16px 20px';
+                    body.style.display = 'flex';
+                    body.style.flexDirection = 'row';
+                    body.style.justifyContent = 'space-between';
+                    body.style.gap = '12px';
+                    
+                    
+                    // Create specific content based on flag type using label-value components
+                    switch(flag.type) {
+                        case 'arrest':
+                            // Warrant number
+                            const warrantLabelValue = document.createElement('forge-label-value');
+                            const warrantLabel = document.createElement('label');
+                            warrantLabel.setAttribute('slot', 'label');
+                            warrantLabel.textContent = 'Warrant number';
+                            const warrantValue = document.createElement('span');
+                            warrantValue.setAttribute('slot', 'value');
+                            warrantValue.style.fontSize = '16px';
+                            warrantValue.textContent = currentTableData[rowIndex].caseNumber;
+                            warrantLabelValue.appendChild(warrantLabel);
+                            warrantLabelValue.appendChild(warrantValue);
+                            body.appendChild(warrantLabelValue);
+                            
+                            // Defendant
+                            const defendantLabelValue = document.createElement('forge-label-value');
+                            const defendantLabel = document.createElement('label');
+                            defendantLabel.setAttribute('slot', 'label');
+                            defendantLabel.textContent = 'Defendant';
+                            const defendantValue = document.createElement('span');
+                            defendantValue.setAttribute('slot', 'value');
+                            defendantValue.textContent = currentTableData[rowIndex].defendant;
+                            defendantLabelValue.appendChild(defendantLabel);
+                            defendantLabelValue.appendChild(defendantValue);
+                            body.appendChild(defendantLabelValue);
+                            
+                            
+                            break;
+                            
+                        case 'protection':
+                           
+                            
+                            // Respondent
+                            const protectedLabelValue = document.createElement('forge-label-value');
+                            const protectedLabel = document.createElement('label');
+                            protectedLabel.setAttribute('slot', 'label');
+                            protectedLabel.textContent = 'Respondent';
+                            const protectedValue = document.createElement('span');
+                            protectedValue.setAttribute('slot', 'value');
+                            protectedValue.textContent = currentTableData[rowIndex].defendant;
+                            protectedLabelValue.appendChild(protectedLabel);
+                            protectedLabelValue.appendChild(protectedValue);
+                            body.appendChild(protectedLabelValue);
+                            
+                            
+                            break;
+                            
+                        case 'bail':
+                            // Bail amount
+                            const bailLabelValue = document.createElement('forge-label-value');
+                            const bailLabel = document.createElement('label');
+                            bailLabel.setAttribute('slot', 'label');
+                            bailLabel.textContent = 'Bond amount';
+                            const bailValue = document.createElement('span');
+                            bailValue.setAttribute('slot', 'value');
+                            bailValue.style.fontSize = '16px';
+                            bailValue.style.color = '#388e3c';
+                            bailValue.textContent = '$25,000';
+                            bailLabelValue.appendChild(bailLabel);
+                            bailLabelValue.appendChild(bailValue);
+                            body.appendChild(bailLabelValue);
+                            
+                            
+                            // Bond type
+                            const bondLabelValue = document.createElement('forge-label-value');
+                            const bondLabel = document.createElement('label');
+                            bondLabel.setAttribute('slot', 'label');
+                            bondLabel.textContent = 'Bond type';
+                            const bondValue = document.createElement('span');
+                            bondValue.setAttribute('slot', 'value');
+                            bondValue.textContent = 'Cash bond';
+                            bondLabelValue.appendChild(bondLabel);
+                            bondLabelValue.appendChild(bondValue);
+                            body.appendChild(bondLabelValue);
+                            break;
+                            
+                        case 'flag':
+                            // Flag type
+                            const flagTypeLabelValue = document.createElement('forge-label-value');
+                            const flagTypeLabel = document.createElement('label');
+                            flagTypeLabel.setAttribute('slot', 'label');
+                            flagTypeLabel.textContent = 'Flag type';
+                            const flagTypeValue = document.createElement('span');
+                            flagTypeValue.setAttribute('slot', 'value');
+                            flagTypeValue.style.fontSize = '16px';
+                            flagTypeValue.textContent = 'Interpreter needed';
+                            flagTypeLabelValue.appendChild(flagTypeLabel);
+                            flagTypeLabelValue.appendChild(flagTypeValue);
+                            body.appendChild(flagTypeLabelValue);
+                            
+                          
+                            
+                            
+                            break;
+                            
+                        default:
+                            // Type
+                            const typeLabelValue = document.createElement('forge-label-value');
+                            const typeLabel = document.createElement('label');
+                            typeLabel.setAttribute('slot', 'label');
+                            typeLabel.textContent = 'Type';
+                            const typeValue = document.createElement('span');
+                            typeValue.setAttribute('slot', 'value');
+                            typeValue.textContent = flag.type;
+                            typeLabelValue.appendChild(typeLabel);
+                            typeLabelValue.appendChild(typeValue);
+                            body.appendChild(typeLabelValue);
+                            
+                            // Status
+                            const defaultStatusLabelValue = document.createElement('forge-label-value');
+                            const defaultStatusLabel = document.createElement('label');
+                            defaultStatusLabel.setAttribute('slot', 'label');
+                            defaultStatusLabel.textContent = 'Status';
+                            const defaultStatusValue = document.createElement('span');
+                            defaultStatusValue.setAttribute('slot', 'value');
+                            defaultStatusValue.textContent = flag.active ? 'Active' : 'Inactive';
+                            defaultStatusLabelValue.appendChild(defaultStatusLabel);
+                            defaultStatusLabelValue.appendChild(defaultStatusValue);
+                            body.appendChild(defaultStatusLabelValue);
+                    }
+                    
+                    // Create footer with close button
+                    const footer = document.createElement('div');
+                    footer.style.padding = '12px 20px';
+                    footer.style.borderTop = '1px solid #e0e0e0';
+                    footer.style.textAlign = 'right';
+                    
+                    const closeButton = document.createElement('forge-button');
+                    closeButton.setAttribute('variant', 'filled');
+                    closeButton.setAttribute('density', 'small');
+                    closeButton.textContent = 'Close';
+                    closeButton.addEventListener('click', () => {
+                        const popover = closeButton.closest('forge-popover');
+                        if (popover) {
+                            popover.open = false;
+                        }
+                    });
+                    footer.appendChild(closeButton);
+                    
+                    content.appendChild(header);
+                    content.appendChild(body);
+                    content.appendChild(footer);
+                    
+                    popover.appendChild(content);
+                    
+                    // Add popover to the document body
+                    document.body.appendChild(popover);
+                    console.log('Popover created and added to body:', popover);
+                    
+                    // Close popover when clicking outside
+                    setTimeout(() => {
+                        const closeHandler = (e) => {
+                            if (!popover.contains(e.target) && !iconButton.contains(e.target)) {
+                                popover.open = false;
+                                document.removeEventListener('click', closeHandler);
+                            }
+                        };
+                        document.addEventListener('click', closeHandler);
+                    }, 100);
+                });
+            }
+            }, 500); // Wait 500ms for Forge components to be ready
+        });
+    </script>
+</body>
+
+</html>
